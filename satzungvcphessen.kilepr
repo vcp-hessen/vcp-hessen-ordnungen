@@ -1,0 +1,73 @@
+[General]
+def_graphic_ext=
+img_extIsRegExp=false
+img_extensions=.eps .jpg .jpeg .png .pdf .ps .fig .gif
+kileprversion=2
+kileversion=2.1.3
+lastDocument=Satzung_VCP-Hessen.tex
+masterDocument=
+name=Satzung VCP Hessen
+pkg_extIsRegExp=false
+pkg_extensions=.cls .sty .bbx .cbx .lbx
+src_extIsRegExp=false
+src_extensions=.tex .ltx .latex .dtx .ins
+
+[Tools]
+MakeIndex=
+QuickBuild=
+
+[document-settings,item:Satzung_VCP-Hessen.tex]
+Bookmarks=
+Encoding=ISO-8859-15
+Highlighting=LaTeX
+Indentation Mode=normal
+Mode=LaTeX
+
+[document-settings,item:satzung.tex]
+Bookmarks=
+Encoding=ISO-8859-15
+Highlighting=LaTeX
+Indentation Mode=normal
+Mode=LaTeX
+
+[item:Satzung_VCP-Hessen.tex]
+archive=true
+column=7
+encoding=ISO-8859-15
+highlight=LaTeX
+line=189
+mode=LaTeX
+open=true
+order=0
+
+[item:satzung.tex]
+archive=true
+column=34
+encoding=ISO-8859-15
+highlight=LaTeX
+line=13
+mode=LaTeX
+open=true
+order=1
+
+[item:satzungvcphessen.kilepr]
+archive=true
+column=0
+encoding=
+highlight=
+line=0
+mode=
+open=false
+order=-1
+
+[view-settings,view=0,item:Satzung_VCP-Hessen.tex]
+CursorColumn=7
+CursorLine=189
+JumpList=
+ViMarks=.,184,167,[,184,167,],184,167
+
+[view-settings,view=0,item:satzung.tex]
+CursorColumn=34
+CursorLine=13
+JumpList=
+ViMarks=
