@@ -1,0 +1,116 @@
+%% Creator: Inkscape inkscape 0.92.2, www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'VCP-Hessen_Regionen.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{444.96820018bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,1.42819637)%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{bilder/VCP-Hessen_Regionen.pdf}}%
+    \put(0.47515696,0.6052244){\makebox(0,0)[b]{\smash{Wetteraukreis}}}%
+    \put(0.56280367,0.48386741){\makebox(0,0)[b]{\smash{Kreis}}}%
+    \put(0.67952195,0.5674278){\makebox(0,0)[b]{\smash{Main-}}}%
+    \put(0.63022422,0.52431974){\makebox(0,0)[b]{\smash{Kinzig-}}}%
+    \put(0.80762099,0.72249506){\makebox(0,0)[b]{\smash{Fulda}}}%
+    \put(0.80762099,0.94498287){\makebox(0,0)[b]{\smash{Hersfeld-Rotenburg}}}%
+    \put(0.60719007,0.79326539){\makebox(0,0)[b]{\smash{Vogelsbergkreis}}}%
+    \put(0.4360255,0.73420158){\makebox(0,0)[b]{\smash{Gie{\ss}en}}}%
+    \put(0.40568626,0.92297912){\makebox(0,0)[b]{\smash{Marburg-Biedenkopf}}}%
+    \put(0.24387694,0.79488008){\makebox(0,0)[b]{\smash{Lahn-}}}%
+    \put(0.25736105,0.75779877){\makebox(0,0)[b]{\smash{Dill-}}}%
+    \put(0.27758721,0.72071747){\makebox(0,0)[b]{\smash{Kreis}}}%
+    \put(0.18042235,0.67519096){\makebox(0,0)[b]{\smash{Limburg-Weilburg}}}%
+    \put(0.48321989,1.09827254){\makebox(0,0)[b]{\smash{Waldeck-Frankenberg}}}%
+    \put(0.66862639,1.27356597){\makebox(0,0)[b]{\smash{Kreis Kassel}}}%
+    \put(0.62480304,0.96343145){\makebox(0,0)[b]{\smash{Kreis}}}%
+    \put(0.69222359,1.06456227){\makebox(0,0)[b]{\smash{Schwalm-}}}%
+    \put(0.65514228,1.01399686){\makebox(0,0)[b]{\smash{Eder-}}}%
+    \put(0.86077496,1.15558001){\makebox(0,0)[b]{\smash{Werra-}}}%
+    \put(0.88100117,1.11512768){\makebox(0,0)[b]{\smash{Mei{\ss}ner-}}}%
+    \put(0.88774323,1.07467535){\makebox(0,0)[b]{\smash{Kreis}}}%
+    \put(0.14948817,0.49148761){\makebox(0,0)[b]{\smash{Rheingau-}}}%
+    \put(0.08543865,0.42406706){\makebox(0,0)[b]{\smash{Taunus-}}}%
+    \put(0.06858351,0.38698576){\makebox(0,0)[b]{\smash{Kr.}}}%
+    \put(0.48527004,0.20744316){\makebox(0,0)[b]{\smash{Odenwaldkreis}}}%
+    \put(0.33152365,0.16449795){\makebox(0,0)[b]{\smash{Bergstra{\ss}e}}}%
+    \put(0.2830084,0.35239734){\makebox(0,0)[b]{\smash{Gro{\ss}-Gerau}}}%
+    \put(0.42254139,0.38698576){\makebox(0,0)[b]{\smash{Offenbach}}}%
+    \put(0.45288064,0.31956521){\makebox(0,0)[b]{\smash{Darmstadt-}}}%
+    \put(0.38208906,0.24540261){\makebox(0,0)[b]{\smash{Dieburg}}}%
+    \put(0.35512084,0.44766425){\makebox(0,0)[b]{\smash{}}}%
+    \put(0.40905728,0.43080912){\makebox(0,0)[b]{\smash{OF}}}%
+    \put(0.19668256,0.43080912){\makebox(0,0)[b]{\smash{WI}}}%
+    \put(0.3618629,0.29596802){\makebox(0,0)[b]{\smash{DA}}}%
+    %\put(0.03293051,1.41808602){\makebox(0,0)[lb]{\smash{\textbf{VCP Land Hessen}}}}%
+    \put(0.27084516,0.46114836){\makebox(0,0)[b]{\smash{MTK}}}%
+    \put(0.69606789,1.19659944){\makebox(0,0)[b]{\smash{KS}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{bilder/VCP-Hessen_Regionen.pdf}}%
+    \put(0.86636938,1.31546884){\makebox(0,0)[b]{\smash{Hann.}}}%
+    \put(0.86636938,1.29187165){\makebox(0,0)[b]{\smash{M{\"u}nden}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{bilder/VCP-Hessen_Regionen.pdf}}%
+    \put(0.35145112,0.4472724){\makebox(0,0)[b]{\smash{FFM}}}%
+    \put(0.5235517,0.98476604){\color[rgb]{1,1,0.6}\makebox(0,0)[lb]{\smash{\textbf{Kurhessen}}}}%
+    \put(0.03184771,0.42628053){\color[rgb]{1,1,0.6}\makebox(0,0)[lb]{\smash{\textbf{Rhein-Main}}}}%
+    \put(0.25592439,0.24980249){\color[rgb]{1,1,0.6}\makebox(0,0)[lb]{\smash{\textbf{Starkenburg}}}}%
+    \put(0.37053932,0.5700501){\color[rgb]{0.6,0,0}\makebox(0,0)[lb]{\smash{\textbf{Wetterau}}}}%
+    \put(0.43218763,0.48856059){\color[rgb]{0.6,0,0}\makebox(0,0)[lb]{\smash{\textbf{Main-Kinzig}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{bilder/VCP-Hessen_Regionen.pdf}}%
+    \put(0.09807957,0.33143664){\makebox(0,0)[b]{\smash{Ingelheim}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{bilder/VCP-Hessen_Regionen.pdf}}%
+    \put(0.45236539,0.41145534){\makebox(0,0)[b]{\smash{Kr.}}}%
+    \put(0.48395709,0.34361773){\makebox(0,0)[b]{\smash{Kr.}}}%
+    \put(0.2884375,0.18855047){\makebox(0,0)[b]{\smash{Kr.}}}%
+    \put(0.30192161,0.377328){\makebox(0,0)[b]{\smash{Kr.}}}%
+    \put(0.40642346,0.76836718){\makebox(0,0)[b]{\smash{Kr.}}}%
+    \put(0.96625335,0.09669018){\rotatebox{90}{\makebox(0,0)[b]{\smash{CC BY-SA 3.0}}}}%
+    \put(0.63351927,0.02551426){\makebox(0,0)[b]{\smash{}}}%
+    \put(0.9841643,0.49520841){\rotatebox{90}{\makebox(0,0)[b]{\smash{Kartenbasis https://commons.wikimedia.org/wiki/File:Landkreise\_Hessen.svg}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{bilder/VCP-Hessen_Regionen.pdf}}%
+    \put(0.29107132,0.58587638){\makebox(0,0)[b]{\smash{Hoch}}}%
+    \put(0.29621626,0.558745){\makebox(0,0)[b]{\smash{Taunus}}}%
+    \put(0.31871801,0.52844711){\makebox(0,0)[b]{\smash{Kreis}}}%
+  \end{picture}%
+\endgroup%
