@@ -34,6 +34,10 @@ all: $(PDFS)
 $(PDFS): %.pdf:
 	$(LATEXMK) -jobname=$* $(src_$*)
 
+# Diese Einzeldokumente übernehmen Abschnittsnummern aus der Landesordnung
+# (\verweiseAufLandesordnung), deshalb wird die Landesordnung zuerst gebaut.
+Geschaeftsordnung_Landesversammlung.pdf Geschaeftsordnung_Konvent.pdf: Landesordnung.pdf
+
 diff:
 ifndef FROM
 	$(error Aufruf: make diff FROM=<tag>)

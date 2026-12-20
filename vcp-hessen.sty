@@ -29,6 +29,14 @@
 \RequirePackage{array}
 \RequirePackage{longtable}
 \RequirePackage{hhline}
+% Einzeldokumente, deren Text auch in der Landesordnung steht und dort auf
+% Abschnitte der Landesordnung verweist, setzen vor \usepackage{vcp-hessen}:
+%   \newcommand{\verweiseAufLandesordnung}{}
+% Die Abschnittsnummern kommen dann aus dem Build der Landesordnung
+% (.build/Landesordnung.aux, siehe Makefile).
+\ifdefined\verweiseAufLandesordnung
+  \RequirePackage{xr-hyper}% muss vor hyperref geladen werden
+\fi
 \RequirePackage{hyperref}
 \RequirePackage{parskip}
 \RequirePackage{fancyhdr}
@@ -50,6 +58,20 @@
 \hypersetup{colorlinks=true, linkcolor=vcpblau, citecolor=vcpblau,
 filecolor=vcpblau, urlcolor=vcpblau, pdftitle=\doctitle,
 pdfauthor=Landesversammlungsvorstand, pdfsubject=, pdfkeywords=}
+% Verweise auf Abschnitte der Landesordnung in Texten, die auch als
+% Einzeldokument erscheinen: \loref{label}, \lopageref{label}. \derLO ergänzt
+% nur im Einzeldokument „ der Landesordnung“.
+\ifdefined\verweiseAufLandesordnung
+  \externaldocument[LO-]{.build/Landesordnung}[Landesordnung.pdf]
+  \newcommand{\loref}[1]{\ref{LO-#1}}
+  \newcommand{\lopageref}[1]{\pageref{LO-#1}}
+  \newcommand{\derLO}{ der Landesordnung}
+\else
+  \newcommand{\loref}[1]{\ref{#1}}
+  \newcommand{\lopageref}[1]{\pageref{#1}}
+  \newcommand{\derLO}{}
+\fi
+
 \RequirePackage[pdftex]{graphicx}
 \RequirePackage[percent]{overpic}
 
