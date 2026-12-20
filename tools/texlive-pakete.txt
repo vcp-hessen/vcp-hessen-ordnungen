@@ -1,41 +1,27 @@
 # TeX-Live-Pakete, die zum Bauen der Ordnungen und der markierten Fassungen
 # gebraucht werden. Genutzt von der CI (.github/workflows/release.yml), lokal
-# z. B. mit: tlmgr install $(grep -v '^#' tools/texlive-pakete.txt)
+# z. B. mit: tlmgr install $(sed 's/#.*//' tools/texlive-pakete.txt)
 #
-# Ermittelt aus den .fls-Dateien eines vollständigen Builds.
+# Vollständig ermittelt aus den .fls-Dateien eines Builds aller Ordnungen und
+# markierten Fassungen (jede eingelesene Datei → ihr TeX-Live-Paket).
 
-scheme-basic
+# Grundinstallation und Werkzeuge
+scheme-basic latex-bin kpathsea mptopdf latexmk latexdiff
 
-# Werkzeuge
-latex-bin
-latexmk
-latexdiff
+# Sprache und Schriften
+babel babel-english babel-german
+roboto fontaxes mweights figureversions
+cm cm-super ec amsfonts latex-fonts fontname
 
-# Sprache und Schrift
-babel-german
-roboto
-fontaxes
-mweights
-figureversions
-cm-super
-ec
+# LaTeX-Pakete
+amsmath changebar eepic enumitem epstopdf-pkg etoolbox fancyhdr graphics
+graphics-cfg graphics-def hycolor hyperref l3backend latex latexconfig
+multirow overpic parskip pdflscape sectsty soul tools url xcolor xkeyval
 
-# LaTeX-Pakete der Ordnungen
-changebar
-eepic
-enumitem
-etoolbox
-fancyhdr
-multirow
-overpic
-parskip
-pdflscape
-sectsty
-soul
-xkeyval
+# Hilfspakete (Abhängigkeiten von hyperref u. a.)
+bigintcalc bitset etexcmds gettitlestring iftex infwarerr intcalc
+kvdefinekeys kvoptions kvsetkeys ltxcmds pdfescape pdftexcmds refcount
+rerunfilecheck stringenc uniquecounter
 
 # zusätzlich für die markierten Fassungen (latexdiff)
-ulem
-listings
-letltxmacro
-oberdiek
+ulem listings letltxmacro oberdiek
