@@ -6,7 +6,8 @@
 *.log
 *.backup
 *synctex.gz
-.kile/*
+.kile/
 
 # Built documents (figure PDFs in bilder/ are sources)
 /*.pdf
+*.kilepr
