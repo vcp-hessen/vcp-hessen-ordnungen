@@ -69,7 +69,7 @@ landesordnung/
   1_praeambel.tex
   3_arbeitsordnung/
     kapitel.tex             Überschrift, Einleitung, Reihenfolge der Teile
-    4_schulung/3_kurse/1_a-kurs.tex   → Abschnitt 3.4.3.1
+    4_schulung/3_kurse/1_grundkurs.tex → Abschnitt 3.4.3.1
     …
   bilder/
 satzung/
@@ -78,7 +78,6 @@ satzung/
 geschaeftsordnungen/
   landesversammlung/        je Hauptdokument + text.tex
   landesfuehrungsrunde/
-  konvent/
   lv-erwachsene/
 tools/                      Skripte für markierte Fassungen und Release-Texte
 .github/workflows/          automatischer Release beim Push eines Tags

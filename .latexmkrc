@@ -16,7 +16,6 @@
   'satzung/Satzung_VCP-Hessen.tex',
   'geschaeftsordnungen/landesversammlung/Geschaeftsordnung_Landesversammlung.tex',
   'geschaeftsordnungen/landesfuehrungsrunde/Geschaeftsordnung_Landesfuehrungsrunde.tex',
-  'geschaeftsordnungen/konvent/Geschaeftsordnung_Konvent.tex',
   'geschaeftsordnungen/lv-erwachsene/Geschaeftsordnung_LV_Erwachsene.tex',
 );
 
