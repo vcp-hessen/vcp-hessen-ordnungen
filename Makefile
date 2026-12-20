@@ -3,6 +3,7 @@
 #
 #   make                      alle Ordnungen bauen
 #   make Landesordnung.pdf    nur ein Dokument bauen
+#   make diff FROM=lv-2025    markierte Fassungen gegenüber einem Tag
 #   make clean                Zwischendateien löschen
 #   make distclean            Zwischendateien und PDFs löschen
 #
@@ -26,15 +27,21 @@ DOCS := Landesordnung Satzung_VCP-Hessen \
         Geschaeftsordnung_Konvent Geschaeftsordnung_LV_Erwachsene
 PDFS := $(addsuffix .pdf,$(DOCS))
 
-.PHONY: all clean distclean $(PDFS)
+.PHONY: all diff clean distclean $(PDFS)
 
 all: $(PDFS)
 
 $(PDFS): %.pdf:
 	$(LATEXMK) -jobname=$* $(src_$*)
 
+diff:
+ifndef FROM
+	$(error Aufruf: make diff FROM=<tag>)
+endif
+	python3 tools/latexdiff.py $(FROM)
+
 clean:
 	rm -rf $(BUILD)
 
 distclean: clean
-	rm -f $(PDFS)
+	rm -f $(PDFS) *_Aenderungen_seit_*.pdf

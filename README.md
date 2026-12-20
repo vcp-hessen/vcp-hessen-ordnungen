@@ -5,12 +5,14 @@ VCP Hessen e.V.
 
 ## Bauen
 
-Benötigt wird eine LaTeX-Distribution mit `latexmk`, z. B. TeX Live oder
-MacTeX, inklusive des Schriftpakets `roboto`.
+Benötigt wird eine LaTeX-Distribution mit `latexmk` und `latexdiff`, z. B.
+TeX Live oder MacTeX, sowie Python 3. Welche TeX-Live-Pakete gebraucht
+werden, steht in `tools/texlive-pakete.txt`.
 
 ```sh
 make                      # alle Ordnungen bauen
 make Landesordnung.pdf    # nur ein Dokument bauen
+make diff FROM=lv-2025    # markierte Fassungen gegenüber einem Stand
 make clean                # Zwischendateien löschen
 make distclean            # Zwischendateien und PDFs löschen
 ```
@@ -20,6 +22,34 @@ werden nicht versioniert.
 
 Einzelne Dokumente lassen sich auch direkt bauen, z. B. aus dem Editor heraus:
 aus dem Wurzelverzeichnis oder aus dem Ordner des Hauptdokuments.
+
+## Stände und Releases
+
+Jeder beschlossene Stand bekommt einen annotierten Tag nach dem Schema
+`gremium-jjjj`, z. B. `lv-2025`. Tagt ein Gremium mehrmals im Jahr, kommt der
+Monat dazu (`lafue-2025.11`), bei mehreren Ständen im selben Monat eine
+laufende Nummer (`lafue-2025.11.02`):
+
+```sh
+git tag -a lv-2025 -m "Beschlüsse der Landesversammlung vom 15.03.2025"
+git push origin lv-2025
+```
+
+Beim Push eines solchen Tags baut GitHub Actions alle Ordnungen und legt
+einen Release mit den PDFs an. Dazu kommen markierte Fassungen
+(`…_Aenderungen_seit_<vorheriger Tag>.pdf`) für alle Ordnungen, deren Text
+sich seit dem vorherigen Tag geändert hat. Der Release-Text besteht aus der
+Tag-Nachricht und den seitdem neuen Einträgen der Änderungshistorien.
+
+Zum Testen lässt sich der Workflow auch von Hand starten (Actions → Release →
+Run workflow). Dann wird nur gebaut, die PDFs hängen als Download am Lauf,
+ein Release entsteht nicht.
+
+**Vor dem Tag** gehört alles, was den Stand beschreibt, in die Quellen:
+Einträge in den Änderungshistorien und der Stand in Titel und Fußzeile
+(`\redaktionsstand`, `\lvstand`, `\date` im jeweiligen Hauptdokument). Der
+Build trägt bewusst nichts automatisch ein, damit dieselben Quellen immer
+dasselbe PDF ergeben.
 
 ## Aufbau
 
@@ -42,6 +72,8 @@ geschaeftsordnungen/
   landesfuehrungsrunde/
   konvent/
   lv-erwachsene/
+tools/                      Skripte für markierte Fassungen und Release-Texte
+.github/workflows/          automatischer Release beim Push eines Tags
 ```
 
 Die Landesordnung bindet Satzung und Geschäftsordnungen als Anlagen ein. Diese

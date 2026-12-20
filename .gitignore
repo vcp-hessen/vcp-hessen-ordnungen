@@ -19,3 +19,6 @@
 
 # Zwischendateien des Makefile-Builds
 .build/
+
+# Python
+__pycache__/

@@ -1,0 +1,41 @@
+# TeX-Live-Pakete, die zum Bauen der Ordnungen und der markierten Fassungen
+# gebraucht werden. Genutzt von der CI (.github/workflows/release.yml), lokal
+# z. B. mit: tlmgr install $(grep -v '^#' tools/texlive-pakete.txt)
+#
+# Ermittelt aus den .fls-Dateien eines vollständigen Builds.
+
+scheme-basic
+
+# Werkzeuge
+latex-bin
+latexmk
+latexdiff
+
+# Sprache und Schrift
+babel-german
+roboto
+fontaxes
+mweights
+figureversions
+cm-super
+ec
+
+# LaTeX-Pakete der Ordnungen
+changebar
+eepic
+enumitem
+etoolbox
+fancyhdr
+multirow
+overpic
+parskip
+pdflscape
+sectsty
+soul
+xkeyval
+
+# zusätzlich für die markierten Fassungen (latexdiff)
+ulem
+listings
+letltxmacro
+oberdiek
