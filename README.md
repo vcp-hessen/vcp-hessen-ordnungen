@@ -61,6 +61,9 @@ Texte gibt es nur einmal.
   Satzungsänderung geändert werden.
 - **Änderungen markieren:** Für Antragsfassungen stehen `\added{…}`,
   `\deleted{…}` und `\hint{…}` zur Verfügung.
+- **Abbildungen** liegen als bearbeitbare Quelle (`.svg`, `.odg`) und als
+  daraus exportiertes PDF nebeneinander in `bilder/`. Eingebunden wird das
+  PDF. Wer die Quelle ändert, exportiert das PDF neu und committet beides.
 - **Gebaute PDFs werden nicht eingecheckt.**
 
 ## Historie
