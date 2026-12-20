@@ -61,6 +61,12 @@ Texte gibt es nur einmal.
   Satzungsänderung geändert werden.
 - **Änderungen markieren:** Für Antragsfassungen stehen `\added{…}`,
   `\deleted{…}` und `\hint{…}` zur Verfügung.
+- **Änderungshistorie:** Jede Ordnung hat eine `aenderungen.tex`, die am
+  Ende ihres PDFs erscheint. Je Beschluss ein Eintrag, neueste oben:
+  `\aenderung{LV 2025}{15.03.2025}{3.4.3, 6.3}{Beschreibung}`.
+  Ändert sich eine Satzung oder Geschäftsordnung, steht die Änderung in
+  deren eigener Historie; die Landesordnung vermerkt nur die Übernahme:
+  `\uebernahme{LV 2025}{15.03.2025}{Anlage 7.3}{Geschäftsordnung des Konvents}`.
 - **Gebaute PDFs werden nicht eingecheckt.**
 
 ## Historie

@@ -144,6 +144,36 @@ pdfauthor=Landesversammlungsvorstand, pdfsubject=, pdfkeywords=}
 
 \renewcommand\familydefault{\sfdefault}
 
+% Änderungshistorie am Ende eines Dokuments
+%
+%   \begin{aenderungshistorie}
+%     \aenderung{LV 2025}{15.03.2025}{3.4.3, 6.3}{Beschreibung der Änderung.}
+%     \uebernahme{LV 2025}{15.03.2025}{Anlage 7.3}{Geschäftsordnung des Konvents}
+%   \end{aenderungshistorie}
+%
+% Neueste Einträge stehen oben.
+\newcounter{vcp@aenderungen}
+\newcommand{\aenderung}[4]{%
+  \stepcounter{vcp@aenderungen}%
+  \item[{#1\quad\normalfont #2}]%
+  \ifx\relax#3\relax\else\textit{Betrifft: #3}\\\fi
+  #4}
+% Übernahme einer geänderten Ordnung, die in dieses Dokument eingebunden ist
+\newcommand{\uebernahme}[4]{%
+  \aenderung{#1}{#2}{#3}{Geänderte #4 übernommen. Die einzelnen Änderungen
+  sind in der Änderungshistorie der #4 aufgeführt.}}
+\newenvironment{aenderungshistorie}{%
+  \clearpage
+  \section*{Änderungshistorie}
+  \markright{\textsc{\sffamily Änderungshistorie}}%
+  \addcontentsline{toc}{section}{Änderungshistorie}%
+  \begin{description}[style=nextline, leftmargin=0pt, itemsep=1.5ex]
+}{%
+  \ifnum\value{vcp@aenderungen}=0
+    \item[] Bisher sind keine Änderungen eingetragen.
+  \fi
+  \end{description}}
+
 % Titelseite, danach Kopf- und Fußzeilen für den Rest des Dokuments
 \newcommand{\vcptitelseite}{%
   \sffamily
