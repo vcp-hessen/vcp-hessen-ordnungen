@@ -40,7 +40,6 @@
 \RequirePackage{hyperref}
 \RequirePackage{parskip}
 \RequirePackage{fancyhdr}
-\RequirePackage{sectsty}
 \RequirePackage{multirow}
 \RequirePackage{enumitem}
 \RequirePackage{pdflscape}
@@ -104,7 +103,6 @@ pdfauthor=Landesversammlungsvorstand, pdfsubject=, pdfkeywords=}
 % Aus der Satzung übernommener Text (die Landesordnung definiert das um)
 \newcommand{\satzungstext}[1]{\textcolor{vcpfeuerrot}{#1}}%
 
-\allsectionsfont{\normalfont\sffamily\bfseries}
 
 % Outline numbering
 \setcounter{secnumdepth}{6}
@@ -189,7 +187,7 @@ pdfauthor=Landesversammlungsvorstand, pdfsubject=, pdfkeywords=}
   \section*{Änderungshistorie}
   \markright{\textsc{\sffamily Änderungshistorie}}%
   \addcontentsline{toc}{section}{Änderungshistorie}%
-  \begin{description}[style=nextline, leftmargin=0pt, itemsep=1.5ex]
+  \begin{description}[style=nextline, leftmargin=0pt, labelindent=0pt, labelsep=0pt, labelwidth=0pt, itemsep=1.5ex]
 }{%
   \ifnum\value{vcp@aenderungen}=0
     \item[] Bisher sind keine Änderungen eingetragen.

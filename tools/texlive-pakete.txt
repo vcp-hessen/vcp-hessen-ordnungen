@@ -18,7 +18,7 @@ cm cm-super ec amsfonts latex-fonts fontname
 # LaTeX-Pakete
 amsmath changebar eepic enumitem epstopdf-pkg etoolbox fancyhdr graphics
 graphics-cfg graphics-def hycolor hyperref latex latexconfig
-multirow overpic parskip pdflscape sectsty soul tools url xcolor xkeyval
+multirow overpic parskip pdflscape soul tools url xcolor xkeyval
 
 # Hilfspakete (Abhängigkeiten von hyperref u. a.)
 bigintcalc bitset etexcmds gettitlestring iftex infwarerr intcalc
