@@ -1,0 +1,24 @@
+*.cb2
+*.cb
+*.aux
+*.toc
+*.out
+*.log
+*.backup
+*synctex.gz
+.kile/
+
+# Gebaute Dokumente (PDFs in bilder/-Ordnern sind Quellen)
+*.pdf
+!**/bilder/*.pdf
+
+# latexmk
+*.fls
+*.fdb_latexmk
+*.kilepr
+
+# Zwischendateien des Builds (siehe .latexmkrc)
+.build/
+
+# Python
+__pycache__/

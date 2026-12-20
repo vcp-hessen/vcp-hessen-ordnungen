@@ -1,0 +1,91 @@
+# Baut beim Push eines Tags für einen beschlossenen Stand alle Ordnungen,
+# dazu markierte Fassungen gegenüber dem vorherigen Tag, und legt damit
+# einen GitHub-Release an.
+#
+# Tag-Schema: gremium-jjjj, gremium-jjjj.mm oder gremium-jjjj.mm.vv,
+# z. B. lv-2025. Die Nachricht des (annotierten) Tags wird zum Anfang des
+# Release-Texts.
+#
+# Manuell gestartet (Actions → Release → Run workflow) wird nur gebaut, ohne
+# Release; die PDFs hängen dann als Artefakt am Lauf.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "*-[0-9][0-9][0-9][0-9]"
+      - "*-[0-9][0-9][0-9][0-9].[0-9][0-9]"
+      - "*-[0-9][0-9][0-9][0-9].[0-9][0-9].[0-9][0-9]"
+  workflow_dispatch:
+    inputs:
+      vergleich:
+        description: "Optional: Tag, gegenüber dem markierte Fassungen erzeugt werden"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Tags mit Nachrichten holen
+        run: git fetch --force --tags origin
+
+      - name: TeX Live installieren
+        uses: TeX-Live/setup-texlive-action@v4
+        with:
+          package-file: tools/texlive-pakete.txt
+
+      - name: Ordnungen bauen
+        run: latexmk
+
+      - name: Markierte Fassungen und Release-Text erzeugen
+        env:
+          EREIGNIS: ${{ github.event_name }}
+          TAG: ${{ github.ref_name }}
+          VERGLEICH: ${{ inputs.vergleich }}
+        run: |
+          mkdir -p release
+          if [ "$EREIGNIS" = push ]; then
+            PREV=$(python3 tools/ordnungen.py vorheriger-tag "$TAG")
+          else
+            PREV="$VERGLEICH"
+          fi
+          if [ -n "$PREV" ]; then
+            echo "Vergleich mit: $PREV"
+            python3 tools/latexdiff.py "$PREV"
+          else
+            echo "Kein Vergleichsstand, keine markierten Fassungen"
+          fi
+          if [ "$EREIGNIS" = push ]; then
+            python3 tools/release_notes.py "$TAG" $PREV > release/notes.md
+            cat release/notes.md
+          fi
+          mv *.pdf release/
+
+      - name: PDFs am Lauf ablegen (manueller Start)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ordnungen
+          path: release/*.pdf
+
+      - name: GitHub-Release anlegen
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file release/notes.md
+            gh release upload "$TAG" release/*.pdf --clobber
+          else
+            gh release create "$TAG" release/*.pdf --title "$TAG" --notes-file release/notes.md
+          fi

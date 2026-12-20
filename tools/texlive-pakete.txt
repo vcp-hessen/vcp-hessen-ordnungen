@@ -1,0 +1,34 @@
+# TeX-Live-Pakete, die zum Bauen der Ordnungen und der markierten Fassungen
+# gebraucht werden. Genutzt von der CI (.github/workflows/release.yml), lokal
+# z. B. mit: tlmgr install $(sed 's/#.*//' tools/texlive-pakete.txt)
+#
+# Vollständig ermittelt aus den .fls-Dateien eines Builds aller Ordnungen und
+# markierten Fassungen (jede eingelesene Datei → ihr TeX-Live-Paket).
+# Trennmuster stehen nicht in den .fls-Dateien, weil sie ins Format
+# eingebaut werden; sie sind deshalb von Hand ergänzt (hyphen-*).
+
+# Grundinstallation und Werkzeuge
+scheme-basic latex-bin kpathsea mptopdf latexmk latexdiff
+
+# Sprache und Schriften
+babel babel-english babel-german hyphen-german hyphen-english
+roboto fontaxes mweights figureversions
+cm cm-super ec amsfonts latex-fonts fontname
+
+# LaTeX-Pakete
+amsmath changebar eepic enumitem epstopdf-pkg etoolbox fancyhdr graphics
+graphics-cfg graphics-def hycolor hyperref latex latexconfig
+multirow overpic parskip pdflscape soul tools url xcolor xkeyval
+
+# Hilfspakete (Abhängigkeiten von hyperref u. a.)
+bigintcalc bitset etexcmds gettitlestring iftex infwarerr intcalc
+kvdefinekeys kvoptions kvsetkeys ltxcmds pdfescape pdftexcmds refcount
+rerunfilecheck stringenc uniquecounter
+
+# Feinsatz
+microtype
+
+# zusätzlich für die markierten Fassungen (latexdiff, gebaut mit LuaLaTeX)
+ulem listings letltxmacro oberdiek
+luatex85 luacolor lua-ul lua-uni-algos fontspec luaotfload lualibs lm
+l3packages unicode-data tex-ini-files hyphen-base
