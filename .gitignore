@@ -17,7 +17,7 @@
 *.fdb_latexmk
 *.kilepr
 
-# Zwischendateien des Makefile-Builds
+# Zwischendateien des Builds (siehe .latexmkrc)
 .build/
 
 # Python

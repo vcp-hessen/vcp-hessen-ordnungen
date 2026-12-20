@@ -26,8 +26,8 @@ LATEXDIFF = [
     "--append-textcmd=satzungstext,hint",
 ]
 
-LATEXMK = ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
-           "-file-line-error", "-auxdir=.build", "-outdir=."]
+# Optionen (Ausgabe- und Zwischenverzeichnis usw.) kommen aus der .latexmkrc
+LATEXMK = ["latexmk"]
 
 
 def safe(rev):
@@ -65,7 +65,7 @@ def main(alt, neu=None):
         job = f"{name}_Aenderungen_seit_{safe(alt)}"
         tex = BUILD / f"{job}.tex"
         tex.write_text(diff, encoding="utf-8")
-        r = subprocess.run([*LATEXMK, f"-jobname={job}", str(tex.relative_to(ROOT))],
+        r = subprocess.run([*LATEXMK, str(tex.relative_to(ROOT))],
                            cwd=ROOT, capture_output=True, text=True, errors="replace")
         if r.returncode != 0:
             print(r.stdout[-3000:], file=sys.stderr)

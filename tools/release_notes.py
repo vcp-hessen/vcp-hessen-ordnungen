@@ -6,7 +6,7 @@
 Der Text besteht aus der Nachricht des (annotierten) Tags und den Einträgen
 der Änderungshistorien, die seit dem vorherigen Tag neu hinzugekommen sind.
 Querverweise (\\ref) werden über die .aux-Dateien in .build/ aufgelöst,
-deshalb vorher `make` ausführen.
+deshalb vorher `latexmk` ausführen.
 """
 
 import re
@@ -66,7 +66,7 @@ def labels():
 
 def markdown(tex, refs):
     s = tex
-    s = re.sub(r"\\(?:page)?ref\{([^}]+)\}", lambda m: refs.get(m.group(1), m.group(1)), s)
+    s = re.sub(r"\\(?:lo)?(?:page)?ref\{([^}]+)\}", lambda m: refs.get(m.group(1), m.group(1)), s)
     s = re.sub(r"\\begin\{(?:itemize|enumerate)\}(\[[^\]]*\])?", "\n", s)
     s = re.sub(r"\\end\{(?:itemize|enumerate)\}", "\n", s)
     s = re.sub(r"\\item\s*", "\n- ", s)

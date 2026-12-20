@@ -44,7 +44,7 @@ jobs:
           package-file: tools/texlive-pakete.txt
 
       - name: Ordnungen bauen
-        run: make
+        run: latexmk
 
       - name: Markierte Fassungen und Release-Text erzeugen
         env:

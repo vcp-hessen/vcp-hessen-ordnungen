@@ -5,20 +5,26 @@ VCP Hessen e.V.
 
 ## Bauen
 
-Benötigt wird eine LaTeX-Distribution mit `latexmk` und `latexdiff`, z. B.
-TeX Live oder MacTeX, sowie Python 3. Welche TeX-Live-Pakete gebraucht
-werden, steht in `tools/texlive-pakete.txt`.
+Benötigt wird eine LaTeX-Distribution mit `latexmk`, z. B. TeX Live (Linux,
+Windows), MacTeX (macOS) oder MiKTeX (Windows). Welche TeX-Live-Pakete
+gebraucht werden, steht in `tools/texlive-pakete.txt`. latexmk und latexdiff
+sind Perl-Programme: TeX Live bringt Perl mit, bei MiKTeX muss es separat
+installiert werden (z. B. Strawberry Perl). Für die markierten Fassungen wird
+außerdem Python 3 gebraucht.
+
+Gebaut wird im Wurzelverzeichnis des Repositorys, die Einstellungen stehen in
+`.latexmkrc`:
 
 ```sh
-make                      # alle Ordnungen bauen
-make Landesordnung.pdf    # nur ein Dokument bauen
-make diff FROM=lv-2025    # markierte Fassungen gegenüber einem Stand
-make clean                # Zwischendateien löschen
-make distclean            # Zwischendateien und PDFs löschen
+latexmk                                   # alle Ordnungen bauen
+latexmk satzung/Satzung_VCP-Hessen.tex    # nur ein Dokument bauen
+latexmk -c                                # Zwischendateien löschen
+latexmk -C                                # Zwischendateien und PDFs löschen
+python3 tools/latexdiff.py lv-2025        # markierte Fassungen gegenüber einem Stand
 ```
 
-Die PDFs landen im Wurzelverzeichnis, die Zwischendateien in `.build/`. Beide
-werden nicht versioniert.
+Die PDFs landen im Wurzelverzeichnis und heißen wie ihr Hauptdokument, die
+Zwischendateien liegen in `.build/`. Beide werden nicht versioniert.
 
 Einzelne Dokumente lassen sich auch direkt bauen, z. B. aus dem Editor heraus:
 aus dem Wurzelverzeichnis oder aus dem Ordner des Hauptdokuments.
@@ -56,8 +62,9 @@ dasselbe PDF ergeben.
 ```
 vcp-hessen.sty              gemeinsames Layout (Titelseite, Kopfzeilen, Farben)
 bilder/                     gemeinsame Abbildungen (Logo)
+.latexmkrc                  Build-Einstellungen und Liste der Hauptdokumente
 landesordnung/
-  landesordnung.tex         Hauptdokument
+  Landesordnung.tex         Hauptdokument
   1_praeambel.tex
   3_arbeitsordnung/
     kapitel.tex             Überschrift, Einleitung, Reihenfolge der Teile
@@ -65,7 +72,7 @@ landesordnung/
     …
   bilder/
 satzung/
-  satzung.tex               Hauptdokument
+  Satzung_VCP-Hessen.tex    Hauptdokument
   text.tex                  Satzungstext
 geschaeftsordnungen/
   landesversammlung/        je Hauptdokument + text.tex

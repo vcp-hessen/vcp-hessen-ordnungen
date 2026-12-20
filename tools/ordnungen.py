@@ -1,7 +1,7 @@
 """Gemeinsame Hilfsfunktionen für die Build- und Release-Skripte.
 
-Die Liste der Ordnungen steht nur im Makefile (Zeilen ``src_<Name> := <Pfad>``)
-und wird hier von dort gelesen.
+Die Liste der Ordnungen steht nur in der .latexmkrc (@default_files) und wird
+hier von dort gelesen. Der PDF-Name ist der Dateiname des Hauptdokuments.
 """
 
 import re
@@ -14,10 +14,15 @@ ROOT = Path(__file__).resolve().parent.parent
 TAG_RE = re.compile(r"^[a-z][a-z0-9-]*-\d{4}(\.\d{2}(\.\d{2})?)?$")
 
 
-def ordnungen(makefile=None):
-    """PDF-Name ohne .pdf -> Pfad des Hauptdokuments, in Makefile-Reihenfolge."""
-    text = (makefile or (ROOT / "Makefile").read_text(encoding="utf-8"))
-    return dict(re.findall(r"^src_(\S+)\s*:=\s*(\S+)\s*$", text, re.M))
+def ordnungen():
+    """PDF-Name ohne .pdf -> Pfad des Hauptdokuments, in Bau-Reihenfolge."""
+    text = (ROOT / ".latexmkrc").read_text(encoding="utf-8")
+    text = "\n".join(l.split("#", 1)[0] for l in text.splitlines())
+    m = re.search(r"@default_files\s*=\s*\((.*?)\)\s*;", text, re.S)
+    if not m:
+        raise RuntimeError("@default_files nicht in .latexmkrc gefunden")
+    pfade = re.findall(r"""['"]([^'"]+)['"]""", m.group(1))
+    return {Path(p).stem: p for p in pfade}
 
 
 def git(*args, cwd=ROOT):

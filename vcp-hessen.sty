@@ -33,7 +33,7 @@
 % Abschnitte der Landesordnung verweist, setzen vor \usepackage{vcp-hessen}:
 %   \newcommand{\verweiseAufLandesordnung}{}
 % Die Abschnittsnummern kommen dann aus dem Build der Landesordnung
-% (.build/Landesordnung.aux, siehe Makefile).
+% (.build/Landesordnung.aux, siehe .latexmkrc).
 \ifdefined\verweiseAufLandesordnung
   \RequirePackage{xr-hyper}% muss vor hyperref geladen werden
 \fi
