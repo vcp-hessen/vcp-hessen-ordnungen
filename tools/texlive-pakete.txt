@@ -4,12 +4,14 @@
 #
 # Vollständig ermittelt aus den .fls-Dateien eines Builds aller Ordnungen und
 # markierten Fassungen (jede eingelesene Datei → ihr TeX-Live-Paket).
+# Trennmuster stehen nicht in den .fls-Dateien, weil sie ins Format
+# eingebaut werden; sie sind deshalb von Hand ergänzt (hyphen-*).
 
 # Grundinstallation und Werkzeuge
 scheme-basic latex-bin kpathsea mptopdf latexmk latexdiff
 
 # Sprache und Schriften
-babel babel-english babel-german
+babel babel-english babel-german hyphen-german hyphen-english
 roboto fontaxes mweights figureversions
 cm cm-super ec amsfonts latex-fonts fontname
 
