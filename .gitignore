@@ -7,3 +7,6 @@
 *.backup
 *synctex.gz
 .kile/*
+
+# Built documents (figure PDFs in bilder/ are sources)
+/*.pdf
