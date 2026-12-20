@@ -16,3 +16,6 @@
 *.fls
 *.fdb_latexmk
 *.kilepr
+
+# Zwischendateien des Makefile-Builds
+.build/
