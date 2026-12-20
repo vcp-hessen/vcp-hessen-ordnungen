@@ -8,6 +8,11 @@
 *synctex.gz
 .kile/
 
-# Built documents (figure PDFs in bilder/ are sources)
-/*.pdf
+# Gebaute Dokumente (PDFs in bilder/-Ordnern sind Quellen)
+*.pdf
+!**/bilder/*.pdf
+
+# latexmk
+*.fls
+*.fdb_latexmk
 *.kilepr

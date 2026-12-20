@@ -1,3 +1,7 @@
+% Alle Pfade sind relativ zum Wurzelverzeichnis des Repositorys. Die
+% folgende Zeile erlaubt es, das Dokument auch aus seinem eigenen Ordner
+% heraus zu bauen.
+\makeatletter\def\input@path{{../}{../../}}\makeatother
 \documentclass[12pt,a4paper,twoside]{article}
 
 \newcommand{\doctitle}{Geschäftsordnung der Landesversammlung der Erwachsenen}
@@ -12,6 +16,6 @@
 
 \section*{\doctitle}
 
-\input{go-lv-der-erwachsenen}
+\input{geschaeftsordnungen/lv-erwachsene/text}
 
 \end{document}
