@@ -1,0 +1,22 @@
+% Alle Pfade sind relativ zum Wurzelverzeichnis des Repositorys. Die
+% folgende Zeile erlaubt es, das Dokument auch aus seinem eigenen Ordner
+% heraus zu bauen.
+\makeatletter\def\input@path{{../}{../../}}\makeatother
+\documentclass[12pt,a4paper,twoside]{article}
+
+\newcommand{\doctitle}{Geschäftsordnung der Landesführungsrunde}
+\newcommand{\redaktionsstand}{März 2019}
+\newcommand{\lvstand}{März 2019}
+
+\usepackage{vcp-hessen}
+\date{2019-03-25}
+
+\begin{document}
+\vcptitelseite
+
+\section*{\doctitle}
+
+\input{geschaeftsordnungen/landesfuehrungsrunde/text}
+
+\input{geschaeftsordnungen/landesfuehrungsrunde/aenderungen}
+\end{document}
