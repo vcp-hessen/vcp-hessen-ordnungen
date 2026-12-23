@@ -22,3 +22,6 @@
 
 # Python
 __pycache__/
+
+# Export für Nextcloud Collectives (tools/collectives/export.py)
+/collectives/

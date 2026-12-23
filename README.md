@@ -30,6 +30,28 @@ Zwischendateien liegen in `.build/`. Beide werden nicht versioniert.
 Einzelne Dokumente lassen sich auch direkt bauen, z. B. aus dem Editor heraus:
 aus dem Wurzelverzeichnis oder aus dem Ordner des Hauptdokuments.
 
+## Export für Nextcloud Collectives
+
+`tools/collectives/` erzeugt aus den LaTeX-Quellen Markdown-Seiten für die
+Seite „Landesordnung“ in der Collectives-Sammlung „Wissen“. Die Landesordnung
+bildet den Seitenbaum, Satzung und Geschäftsordnungen stehen darin dort,
+wo die Landesordnung sie als Anhang oder Anlage einbindet. Gebraucht werden `pandoc` und ein vorheriger
+`latexmk`-Lauf, weil die Gliederungsnummern aus `.build/*.aux` kommen.
+
+```sh
+latexmk
+python3 tools/collectives/export.py           # nach collectives/Landesordnung
+python3 tools/collectives/check_links.py      # Links so prüfen, wie Collectives sie auflöst
+python3 tools/collectives/compare.py ALT NEU  # inhaltlich vergleichen
+```
+
+Der Zielordner muss so heißen wie die Collectives-Seite, sonst stimmen die
+Links der obersten Seite nicht. Die Seiten werden beim nächsten Export
+überschrieben: In Collectives selbst wird nichts bearbeitet. Vor dem Kopieren
+in den Nextcloud-Ordner mit `compare.py` prüfen, ob dort seit dem letzten
+Export jemand etwas geändert hat. Nextcloud Text formatiert Seiten beim
+Öffnen im Bearbeitungsmodus um, deshalb steht die Sammlung auf „Vorschau“.
+
 ## Stände und Releases
 
 Jeder beschlossene Stand bekommt einen annotierten Tag nach dem Schema
@@ -80,6 +102,7 @@ geschaeftsordnungen/
   landesfuehrungsrunde/
   lv-erwachsene/
 tools/                      Skripte für markierte Fassungen und Release-Texte
+  collectives/              Export als Markdown für Nextcloud Collectives
 .github/workflows/          automatischer Release beim Push eines Tags
 ```
 
